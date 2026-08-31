@@ -16,8 +16,27 @@ the function below should be the only one in this file.
 
 void split(Node*& in, Node*& odds, Node*& evens)
 {
-  /* Add code here */
-// WRITE YOUR CODE HERE
+  if (in == nullptr) {
+    return;
+  }
+
+  Node* next = in->next;
+  in->next = nullptr;
+
+  if (in->value % 2 == 0) {
+    evens = in;
+
+    evens->next = nullptr;
+
+    in = nullptr;
+    return split(next, odds, evens->next);
+  }
+
+  odds = in;
+
+  odds->next = nullptr;
+  in = nullptr;
+  return split(next, odds->next, evens);
 }
 
 /* If you needed a helper function, write it here */
